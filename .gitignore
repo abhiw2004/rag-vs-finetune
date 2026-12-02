@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/
+models/
+knowledge_base/
+results/
+mlruns/
+mlflow.db
+*.log
+.ipynb_checkpoints/
+docs/
+frontend/node_modules/
+frontend/dist/
