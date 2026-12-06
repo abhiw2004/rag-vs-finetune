@@ -95,7 +95,8 @@ def run_pipeline(
     api_key: str,
     provider: str = "openai",
 ) -> Generator[dict, None, None]:
-    from sentence_transformers import SentenceTransformer
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
     import numpy as np
     
     try:
@@ -194,9 +195,9 @@ def run_pipeline(
                 correct=baseline_correct, total=baseline_total)
 
     yield _emit("step", message="Embedding training examples for RAG...")
-    embedder = SentenceTransformer("all-MiniLM-L6-v2")
+    vectorizer = TfidfVectorizer(max_features=1000, stop_words='english')
     train_texts = [d["input"] for d in train_data]
-    train_embeddings = embedder.encode(train_texts, show_progress_bar=False)
+    train_embeddings = vectorizer.fit_transform(train_texts).toarray()
     yield _emit("step", message=f"Embedded {len(train_texts)} training examples")
 
     rag_system = system_prompt + (
@@ -209,11 +210,9 @@ def run_pipeline(
     rag_tokens = 0
 
     for i, example in enumerate(test_data):
-        query_emb = embedder.encode([example["input"]])[0]
-        scores = train_embeddings @ query_emb / (
-            np.linalg.norm(train_embeddings, axis=1) * np.linalg.norm(query_emb) + 1e-10
-        )
-        top_indices = np.argsort(scores)[::-1][:top_k]
+        query_emb = vectorizer.transform([example["input"]]).toarray()[0]
+        similarities = cosine_similarity([query_emb], train_embeddings)[0]
+        top_indices = np.argsort(similarities)[::-1][:top_k]
         context_lines = ["--- SIMILAR EXAMPLES ---"]
         for idx in top_indices:
             context_lines.append(
