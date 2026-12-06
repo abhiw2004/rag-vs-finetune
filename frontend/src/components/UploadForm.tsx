@@ -21,7 +21,7 @@ const PROVIDERS = {
   },
   groq: {
     name: "Groq",
-    models: ["llama3-8b-8192", "llama3-70b-8192", "mixtral-8x7b-32768"],
+    models: ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"],
     keyPlaceholder: "gsk_...",
   },
   gemini: {
