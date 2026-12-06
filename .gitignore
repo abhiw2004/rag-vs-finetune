@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.local
 data/
 models/
 knowledge_base/
@@ -14,3 +15,4 @@ mlflow.db
 docs/
 frontend/node_modules/
 frontend/dist/
+frontend/.env.local

@@ -43,9 +43,11 @@ export default function App() {
     body.append("api_key", form.apiKey);
     body.append("provider", form.provider);
 
+    const API_URL = import.meta.env.VITE_API_URL || "";
+
     let response: Response;
     try {
-      response = await fetch("/api/analyze", { method: "POST", body });
+      response = await fetch(`${API_URL}/api/analyze`, { method: "POST", body });
     } catch {
       setState(s => ({ ...s, phase: "error", error: "Could not reach the API server." }));
       return;
