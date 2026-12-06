@@ -35,7 +35,7 @@ export default function UploadForm({ onSubmit, disabled }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState("");
   const [task, setTask] = useState("");
-  const [provider, setProvider] = useState<"openai" | "gemini">("openai");
+  const [provider, setProvider] = useState<"openai" | "groq" | "gemini">("openai");
   const [model, setModel] = useState("gpt-4o-mini");
   const [testSize, setTestSize] = useState(50);
   const [topK, setTopK] = useState(3);
@@ -43,7 +43,7 @@ export default function UploadForm({ onSubmit, disabled }: Props) {
 
   const currentProvider = PROVIDERS[provider];
 
-  function handleProviderChange(newProvider: "openai" | "gemini") {
+  function handleProviderChange(newProvider: "openai" | "groq" | "gemini") {
     setProvider(newProvider);
     setModel(PROVIDERS[newProvider].models[0]);
     setApiKey("");
@@ -102,7 +102,7 @@ export default function UploadForm({ onSubmit, disabled }: Props) {
         <select
           style={styles.select}
           value={provider}
-          onChange={e => handleProviderChange(e.target.value as "openai" | "gemini")}
+          onChange={e => handleProviderChange(e.target.value as "openai" | "groq" | "gemini")}
         >
           {Object.entries(PROVIDERS).map(([key, p]) => (
             <option key={key} value={key}>{p.name}</option>
